@@ -1,0 +1,9 @@
+# Arquivos gerados pelo Maven (dá pra recriar a qualquer momento com "mvn compile")
+target/
+
+# Configurações do IntelliJ (são da sua máquina, não do projeto)
+.idea/
+*.iml
+
+# Configurações locais do Claude Code (são da sua máquina)
+.claude/settings.local.json
