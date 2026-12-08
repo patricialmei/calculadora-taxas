@@ -16,4 +16,28 @@
         <!-- Para acentos (ç, ã, é) funcionarem direito -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <!-- Bibliotecas que o projeto usa. O Maven baixa sozinho da internet. -->
+    <dependencies>
+        <!-- JUnit 5: ferramenta de testes automáticos.
+             "test" = só é usada nos testes, não entra no programa final. -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.4</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Surefire: a parte do Maven que roda os testes no "mvn test".
+                 Fixamos a versão para garantir que ele reconheça o JUnit 5. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+        </plugins>
+    </build>
 </project>
