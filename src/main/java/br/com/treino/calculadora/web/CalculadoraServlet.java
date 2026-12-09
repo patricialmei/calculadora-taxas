@@ -16,10 +16,11 @@ import br.com.treino.calculadora.ResultadoCalculo;
 
 /**
  * O "atendente" da página web.
- * - GET  (abrir a página): mostra o formulário vazio.
- * - POST (clicar em Calcular): lê o formulário, chama a CalculadoraTaxas e mostra o resultado.
- *
- * O endereço "" quer dizer "a raiz do site": http://localhost:8080/calculadora-taxas/
+ * <ul>
+ *   <li>GET (abrir a página): mostra o formulário vazio.</li>
+ *   <li>POST (clicar em Calcular): lê o formulário, chama a CalculadoraTaxas e mostra o resultado.</li>
+ * </ul>
+ * <p>O endereço "" quer dizer "a raiz do site": {@code http://localhost:8080/calculadora-taxas/}</p>
  */
 @WebServlet("")
 public class CalculadoraServlet extends HttpServlet {

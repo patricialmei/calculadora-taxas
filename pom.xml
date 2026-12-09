@@ -32,11 +32,18 @@
 
         <!-- JSTL 1.2 (javax): comandos prontos para a página JSP (c:if, c:forEach, c:out).
              O Tomcat NÃO traz a JSTL, então ela vai dentro do .war (sem "provided").
+             Usamos a implementação da Apache, versão 1.2.5, que corrige a falha
+             CVE-2015-0254 (o antigo javax.servlet:jstl:1.2 tem essa falha).
              Atenção: a JSTL 2.x/3.x é "jakarta" e só funciona no Tomcat 10+. -->
         <dependency>
-            <groupId>javax.servlet</groupId>
-            <artifactId>jstl</artifactId>
-            <version>1.2</version>
+            <groupId>org.apache.taglibs</groupId>
+            <artifactId>taglibs-standard-spec</artifactId>
+            <version>1.2.5</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.taglibs</groupId>
+            <artifactId>taglibs-standard-impl</artifactId>
+            <version>1.2.5</version>
         </dependency>
 
         <!-- JUnit 5: ferramenta de testes automáticos.
