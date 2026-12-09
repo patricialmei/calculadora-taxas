@@ -1,11 +1,8 @@
 package br.com.treino.calculadora;
 
 import java.math.BigDecimal;
-import java.util.Locale;
 
 public class App {
-
-    private static final Locale BRASIL = Locale.of("pt", "BR");
 
     public static void main(String[] args) {
         System.out.println("Olá! Esta é a calculadora da Paty.");
@@ -40,8 +37,8 @@ public class App {
         }
     }
 
-    /** Formata um valor no padrão brasileiro: R$ 1.234,56 */
+    /** Formata um valor no padrão brasileiro: R$ 1.234,56 (a regra fica no FormatoMoeda) */
     private static String dinheiro(BigDecimal valor) {
-        return String.format(BRASIL, "R$ %,.2f", valor);
+        return FormatoMoeda.formatar(valor);
     }
 }

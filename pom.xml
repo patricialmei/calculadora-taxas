@@ -8,7 +8,8 @@
     <groupId>br.com.treino</groupId>
     <artifactId>calculadora-taxas</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <packaging>jar</packaging>
+    <!-- "war" = pacote de site que o Tomcat entende (antes era "jar") -->
+    <packaging>war</packaging>
 
     <properties>
         <!-- Qual versão do Java usar para compilar -->
@@ -19,6 +20,25 @@
 
     <!-- Bibliotecas que o projeto usa. O Maven baixa sozinho da internet. -->
     <dependencies>
+        <!-- Servlet 4.0 (javax): a versão que o Tomcat 9 usa.
+             "provided" = o Tomcat já tem essa biblioteca; usamos só para compilar
+             e ela NÃO vai dentro do .war (senão brigaria com a do Tomcat). -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>4.0.1</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- JSTL 1.2 (javax): comandos prontos para a página JSP (c:if, c:forEach, c:out).
+             O Tomcat NÃO traz a JSTL, então ela vai dentro do .war (sem "provided").
+             Atenção: a JSTL 2.x/3.x é "jakarta" e só funciona no Tomcat 10+. -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>jstl</artifactId>
+            <version>1.2</version>
+        </dependency>
+
         <!-- JUnit 5: ferramenta de testes automáticos.
              "test" = só é usada nos testes, não entra no programa final. -->
         <dependency>
@@ -30,6 +50,10 @@
     </dependencies>
 
     <build>
+        <!-- Nome do arquivo gerado: calculadora-taxas.war (sem o "-1.0-SNAPSHOT").
+             Esse nome vira o endereço: http://localhost:8080/calculadora-taxas/ -->
+        <finalName>calculadora-taxas</finalName>
+
         <plugins>
             <!-- Surefire: a parte do Maven que roda os testes no "mvn test".
                  Fixamos a versão para garantir que ele reconheça o JUnit 5. -->
@@ -37,6 +61,13 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
+            </plugin>
+
+            <!-- War plugin: a parte do Maven que monta o arquivo .war -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
             </plugin>
         </plugins>
     </build>
