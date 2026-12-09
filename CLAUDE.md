@@ -7,7 +7,7 @@
 
 ## O que é o projeto
 Calculadora de taxas de marketplace: recebe o **preço de venda** e o **marketplace**
-(Mercado Livre, Amazon, Shopee) e devolve a **comissão**, a **tarifa fixa** e o
+(Mercado Livre, Amazon, Shopee, Magalu) e devolve a **comissão**, a **tarifa fixa** e o
 **valor líquido** para o vendedor. As taxas podem ser inventadas (é só treino).
 
 ## Etapas (uma por vez, nesta ordem)

@@ -75,6 +75,27 @@ class CalculadoraTaxasTest {
         assertFalse(r.vendedorPagaPraVender(), "não deveria ter aviso");
     }
 
+    // ---------- Magalu (16% + R$ 5,00) ----------
+
+    @Test
+    void magaluCom100Reais() {
+        ResultadoCalculo r = calculadora.calcular(new BigDecimal("100.00"), Marketplace.MAGALU);
+
+        assertEquals(new BigDecimal("16.00"), r.comissao(), "comissão");
+        assertEquals(new BigDecimal("5.00"), r.tarifaFixa(), "tarifa fixa");
+        assertEquals(new BigDecimal("79.00"), r.valorLiquido(), "líquido");
+        assertFalse(r.vendedorPagaPraVender(), "não deveria ter aviso");
+    }
+
+    @Test
+    void magaluCom5ReaisVendedorPagaPraVender() {
+        ResultadoCalculo r = calculadora.calcular(new BigDecimal("5.00"), Marketplace.MAGALU);
+
+        assertEquals(new BigDecimal("0.80"), r.comissao(), "comissão");
+        assertEquals(new BigDecimal("-0.80"), r.valorLiquido(), "líquido");
+        assertTrue(r.vendedorPagaPraVender(), "deveria ter aviso");
+    }
+
     // ---------- Preço zero ou negativo dá erro (regra 1) ----------
 
     @Test
